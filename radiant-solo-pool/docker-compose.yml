@@ -8,7 +8,7 @@ services:
       APP_PORT: 3000
 
   pool:
-    image: ghcr.io/radiant-core/radiant-solo-pool:1.0.0@sha256:65e47af2e603c0932874d56b9e97b43247e8442010d93076da23764bcf71b2df
+    image: ghcr.io/radiant-core/radiant-solo-pool:1.0.1@sha256:250fbbfb7eb626e071313a622ca08928bd643a5105039874d5bc461a66d43f30
     user: "1000:1000"
     restart: on-failure
     stop_grace_period: 30s
