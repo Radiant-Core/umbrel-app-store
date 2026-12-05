@@ -1,8 +1,9 @@
 # Radiant apps for umbrelOS
 
-An Umbrel Community App Store with one app so far:
+An Umbrel Community App Store with two apps:
 
 - **Radiant Core**: a full node of the Radiant blockchain (RXD) with a dashboard that shows synchronisation, a globe of the node's peers, the mempool, the latest blocks, the network hashrate and difficulty, the block reward and the next halving.
+- **Radiant Solo Pool**: a solo mining pool on that node for SHA512/256d miners such as the IceRiver RX0. Each miner logs in with its own Radiant address, and a block it finds pays that address the whole reward.
 
 ## Installing
 
@@ -12,7 +13,7 @@ In umbrelOS, open the App Store, choose the menu at the top right, then **Commun
 https://github.com/Radiant-Core/umbrel-app-store
 ```
 
-The app then appears under the Radiant store.
+Both apps then appear under the Radiant store.
 
 The whole chain needs about 240 GB of disk space, and the first sync takes a long time, longest on a Raspberry Pi. To use far less space, set the node to prune old blocks on the dashboard's Settings tab.
 
@@ -28,6 +29,18 @@ The whole chain needs about 240 GB of disk space, and the first sync takes a lon
 - Radiant Core answers RPC only for host names it knows, as a guard against DNS rebinding. The app lets in `APP_RADIANT_NODE_HOST`, so other apps must connect by that name or by address.
 - Umbrel backups leave out blocks, chain state, indexes and `debug.log`.
 - Your own `radiantd` settings go in `user.conf` in the app's data directory.
+
+## Radiant Solo Pool
+
+Install Radiant Core first and let it synchronise; the pool cannot hand out work before then.
+
+| Service | Image | Source |
+|---|---|---|
+| `pool` | `ghcr.io/radiant-core/radiant-solo-pool` | [Radiant-Core/radiant-solo-pool-docker](https://github.com/Radiant-Core/radiant-solo-pool-docker): the stratum server and its page |
+
+- Miners connect to port 54321 on your Umbrel, for example `stratum+tcp://umbrel.local:54321` with the username `RXD_ADDRESS.worker`.
+- The pool talks only to the node: no price lookups, notifications or other outside connections.
+- Blocks found and best shares are kept in the app's data directory.
 
 ## Updating an app
 
