@@ -1,0 +1,40 @@
+# Radiant apps for umbrelOS
+
+An Umbrel Community App Store with one app so far:
+
+- **Radiant Core**: a full node of the Radiant blockchain (RXD) with a dashboard that shows synchronisation, a globe of the node's peers, the mempool, the latest blocks, the network hashrate and difficulty, the block reward and the next halving.
+
+## Installing
+
+In umbrelOS, open the App Store, choose the menu at the top right, then **Community App Stores**, and add:
+
+```
+https://github.com/Radiant-Core/umbrel-app-store
+```
+
+The app then appears under the Radiant store.
+
+The whole chain needs about 240 GB of disk space, and the first sync takes a long time, longest on a Raspberry Pi. To use far less space, set the node to prune old blocks on the dashboard's Settings tab.
+
+## Radiant Core
+
+| Service | Image | Source |
+|---|---|---|
+| `node` | `ghcr.io/radiant-core/radiant-core` | [Radiant-Core/radiant-core-docker](https://github.com/Radiant-Core/radiant-core-docker): `radiantd` built from a signed release tag |
+| `web` | `ghcr.io/radiant-core/radiant-core-ui` | [Radiant-Core/radiant-core-ui](https://github.com/Radiant-Core/radiant-core-ui): the dashboard |
+
+- P2P port 7333 is published for inbound peers. Forward it on your router to accept peers from outside your network.
+- RPC (7332) and ZMQ (29000) stay on the Umbrel network. Other apps get the node's host, ports, user and password from `exports.sh` (`APP_RADIANT_NODE_HOST`, `APP_RADIANT_RPC_PORT`, `APP_RADIANT_ZMQ_PORT`, `APP_RADIANT_RPC_USER`, `APP_RADIANT_RPC_PASS`).
+- Radiant Core answers RPC only for host names it knows, as a guard against DNS rebinding. The app lets in `APP_RADIANT_NODE_HOST`, so other apps must connect by that name or by address.
+- Umbrel backups leave out blocks, chain state, indexes and `debug.log`.
+- Your own `radiantd` settings go in `user.conf` in the app's data directory.
+
+## Updating an app
+
+1. Publish the app's images for the new version with their publish workflows.
+2. Put each tag and its multi-arch digest (`tag@sha256:...`) into the app's `docker-compose.yml`.
+3. Raise `version` and set `releaseNotes` in the app's `umbrel-app.yml`.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).

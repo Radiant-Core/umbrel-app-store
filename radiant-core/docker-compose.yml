@@ -1,0 +1,53 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      # <app-id>_<service>_1
+      APP_HOST: radiant-core_web_1
+      APP_PORT: 3000
+
+  node:
+    image: ghcr.io/radiant-core/radiant-core:3.1.2@sha256:PENDING
+    user: "1000:1000"
+    restart: on-failure
+    # Time for radiantd to write its databases out on shutdown
+    stop_grace_period: 15m
+    ports:
+      # Inbound peers. RPC and ZMQ stay on the Umbrel network, for the dashboard and other apps.
+      - "${APP_RADIANT_P2P_PORT}:${APP_RADIANT_P2P_PORT}"
+    volumes:
+      - ${APP_DATA_DIR}/data/radiant:/data/radiant
+      # Written by the dashboard's Settings page, read at each start
+      - ${APP_DATA_DIR}/data/settings:/data/settings:ro
+    environment:
+      P2P_PORT: "${APP_RADIANT_P2P_PORT}"
+      RPC_PORT: "${APP_RADIANT_RPC_PORT}"
+      RPC_USER: "${APP_RADIANT_RPC_USER}"
+      RPC_PASS: "${APP_RADIANT_RPC_PASS}"
+      RPC_ALLOW: "${NETWORK_IP}/16"
+      # Radiant Core only answers RPC requests addressed to a host name it knows
+      RPC_ALLOW_HOST: "${APP_RADIANT_NODE_HOST}"
+      ZMQ_PORT: "${APP_RADIANT_ZMQ_PORT}"
+
+  web:
+    image: ghcr.io/radiant-core/radiant-core-ui:1.0.0@sha256:PENDING
+    # Starts as root only to give data/settings to 1000:1000 (an update creates it owned by
+    # root), then drops to 1000:1000 before serving anything
+    user: "0:0"
+    restart: on-failure
+    depends_on:
+      - node
+    volumes:
+      - ${APP_DATA_DIR}/data/settings:/data/settings
+    environment:
+      RPC_HOST: "${APP_RADIANT_NODE_HOST}"
+      RPC_PORT: "${APP_RADIANT_RPC_PORT}"
+      RPC_USER: "${APP_RADIANT_RPC_USER}"
+      RPC_PASS: "${APP_RADIANT_RPC_PASS}"
+      P2P_PORT: "${APP_RADIANT_P2P_PORT}"
+      SETTINGS_DIR: /data/settings
+      # Only requests through the proxy with the Umbrel login may change settings. umbrelOS 1.x
+      # runs it on the host, so it connects from the network gateway; older versions ran it as
+      # this container.
+      TRUSTED_PROXY: gateway,radiant-core_app_proxy_1

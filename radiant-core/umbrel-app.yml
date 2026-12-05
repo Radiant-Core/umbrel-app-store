@@ -1,0 +1,82 @@
+manifestVersion: 1.1
+id: radiant-core
+storage:
+  dataRoot: data
+category: crypto
+name: Radiant Core
+version: "3.1.2"
+tagline: Run a full node of the Radiant blockchain
+icon: https://raw.githubusercontent.com/Radiant-Core/umbrel-app-store/main/gallery/radiant-core/icon.png
+description: >-
+  Run your own Radiant Core node. It downloads and checks every block of the Radiant
+  blockchain (RXD) and helps keep the network decentralised by relaying blocks and
+  transactions to other nodes.
+
+
+  The whole chain needs about 240 GB of disk space, and the first sync takes a long time,
+  longest on a Raspberry Pi. Leave the app running until it has caught up. To use far less
+  space, set the node to prune old blocks in its Settings tab; it still checks every block.
+
+
+  The dashboard shows how far the node has synchronised, a globe of its peers, the mempool,
+  the latest blocks, the network hashrate and difficulty, the block reward and the next
+  halving, with charts of the last 24 hours or 7 days. Its Connect tab has the P2P address
+  and the RPC host and port other apps on your Umbrel use to reach the node, and its Settings
+  tab changes peers, memory use, the transaction index and pruning.
+releaseNotes: >-
+  First release, with Radiant Core 3.1.2.
+developer: Radiant Core
+website: https://radiantcore.org
+dependencies: []
+repo: https://github.com/Radiant-Core/Radiant-Core
+support: https://github.com/Radiant-Core/Radiant-Core/issues
+
+port: 7334
+gallery: []
+path: ""
+
+defaultUsername: ""
+defaultPassword: ""
+
+widgets:
+  - id: "stats"
+    type: "four-stats"
+    refresh: "5s"
+    endpoint: "web:3000/api/widget/stats"
+    link: ""
+    example:
+      type: "four-stats"
+      link: ""
+      items:
+        - title: "Connections"
+          text: "8"
+          subtext: "peers"
+        - title: "Mempool"
+          text: "12.4"
+          subtext: "kB"
+        - title: "Hashrate"
+          text: "1.2"
+          subtext: "PH/s"
+        - title: "Blockchain"
+          text: "240"
+          subtext: "GB"
+  - id: "sync"
+    type: "text-with-progress"
+    refresh: "2s"
+    endpoint: "web:3000/api/widget/sync"
+    link: ""
+    example:
+      type: "text-with-progress"
+      link: ""
+      title: "Blockchain sync"
+      text: "83%"
+      progressLabel: "Block 400,000 of 480,000"
+      progress: 0.83
+backupIgnore:
+  - data/radiant/blocks/*
+  - data/radiant/chainstate/*
+  - data/radiant/indexes/*
+  - data/radiant/debug.log
+
+submitter: Radiant Core
+submission: https://github.com/Radiant-Core/umbrel-app-store
