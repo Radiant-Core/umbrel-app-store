@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Radiant Solo Pool
-version: "1.0.1"
+version: "1.0.3"
 tagline: Solo mine Radiant on your own node
 icon: https://raw.githubusercontent.com/Radiant-Core/umbrel-app-store/main/gallery/radiant-solo-pool/icon.png
 description: >-
@@ -16,7 +16,8 @@ description: >-
 
   The page shows how to connect a miner, the pool's hashrate, the expected time to a
   block at that hashrate, each worker's shares and best share, and the blocks found as
-  they mature. Its Settings set the name written into each block and the difficulty new
+  they mature. Its charts show the hashrate of each worker, accepted and rejected shares,
+  and how close the best shares came to a block, over 24 hours or 7 days. Its Settings set the name written into each block and the difficulty new
   miners start at.
 
 
