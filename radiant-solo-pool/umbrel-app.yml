@@ -1,0 +1,42 @@
+manifestVersion: 1.1
+id: radiant-solo-pool
+storage:
+  dataRoot: data
+category: crypto
+name: Radiant Solo Pool
+version: "1.0.0"
+tagline: Solo mine Radiant on your own node
+icon: https://raw.githubusercontent.com/Radiant-Core/umbrel-app-store/main/gallery/radiant-solo-pool/icon.png
+description: >-
+  A solo mining pool for Radiant (RXD) that takes its work from the Radiant Core app on
+  your Umbrel. Point your SHA512/256d miners at it, such as an IceRiver RX0, and each
+  logs in with its own Radiant address: a block it finds pays that address the whole
+  reward. There is no pool balance, no payout to wait for and no fee.
+
+
+  The page shows how to connect a miner, the pool's hashrate, the expected time to a
+  block at that hashrate, each worker's shares and best share, and the blocks found as
+  they mature. Its Settings set the name written into each block and the difficulty new
+  miners start at.
+
+
+  The pool makes no connection anywhere but your node. Radiant Core has to be fully
+  synchronised before the pool can hand out work.
+releaseNotes: >-
+  First release.
+developer: Radiant Core
+website: https://radiantcore.org
+dependencies:
+  - radiant-core
+repo: https://github.com/Radiant-Core/radiant-solo-pool-docker
+support: https://github.com/Radiant-Core/radiant-solo-pool-docker/issues
+
+port: 7336
+gallery: []
+path: ""
+
+defaultUsername: ""
+defaultPassword: ""
+
+submitter: Radiant Core
+submission: https://github.com/Radiant-Core/umbrel-app-store
