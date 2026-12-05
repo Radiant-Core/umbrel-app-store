@@ -8,7 +8,7 @@ services:
       APP_PORT: 3000
 
   node:
-    image: ghcr.io/radiant-core/radiant-core:3.1.2@sha256:PENDING
+    image: ghcr.io/radiant-core/radiant-core:3.1.2@sha256:d0adc453446fff2b866e54a447945023753395d4305a2ff69f54fe6e4f8e8efb
     user: "1000:1000"
     restart: on-failure
     # Time for radiantd to write its databases out on shutdown
@@ -31,7 +31,7 @@ services:
       ZMQ_PORT: "${APP_RADIANT_ZMQ_PORT}"
 
   web:
-    image: ghcr.io/radiant-core/radiant-core-ui:1.0.0@sha256:PENDING
+    image: ghcr.io/radiant-core/radiant-core-ui:1.0.0@sha256:b9209b8b6c3a6cd849e80f4f2bf9cb8a76b4eca752f973a5ae2e075bda2945f0
     # Starts as root only to give data/settings to 1000:1000 (an update creates it owned by
     # root), then drops to 1000:1000 before serving anything
     user: "0:0"
