@@ -15,7 +15,7 @@ https://github.com/Radiant-Core/umbrel-app-store
 
 Both apps then appear under the Radiant store.
 
-The whole chain needs about 240 GB of disk space, and the first sync takes a long time, longest on a Raspberry Pi. To use far less space, set the node to prune old blocks on the dashboard's Settings tab.
+The whole chain takes about 31 GB of disk space (December 2026) and grows with use, and the first sync takes a long time, longest on a Raspberry Pi. To use less space, set the node to prune old blocks on the dashboard's Settings tab.
 
 ## Radiant Core
 

@@ -13,9 +13,10 @@ description: >-
   transactions to other nodes.
 
 
-  The whole chain needs about 240 GB of disk space, and the first sync takes a long time,
-  longest on a Raspberry Pi. Leave the app running until it has caught up. To use far less
-  space, set the node to prune old blocks in its Settings tab; it still checks every block.
+  The whole chain takes about 31 GB of disk space and grows with use, and the first sync
+  takes a long time, longest on a Raspberry Pi. Leave the app running until it has caught
+  up. To use less space, set the node to prune old blocks in its Settings tab; it still
+  checks every block.
 
 
   The dashboard shows how far the node has synchronised, a globe of its peers, the mempool,
@@ -58,7 +59,7 @@ widgets:
           text: "1.2"
           subtext: "PH/s"
         - title: "Blockchain"
-          text: "240"
+          text: "31.1"
           subtext: "GB"
   - id: "sync"
     type: "text-with-progress"
