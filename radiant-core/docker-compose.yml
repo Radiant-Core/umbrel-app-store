@@ -8,7 +8,7 @@ services:
       APP_PORT: 3000
 
   node:
-    image: ghcr.io/radiant-core/radiant-core:3.1.2@sha256:d0adc453446fff2b866e54a447945023753395d4305a2ff69f54fe6e4f8e8efb
+    image: ghcr.io/radiant-core/radiant-core:3.1.2-1@sha256:9ddc94f04cc062913ba9d5f92bf6cddede9aaa00d54e33b62148fc5fdaf6bb6e
     user: "1000:1000"
     restart: on-failure
     # Time for radiantd to write its databases out on shutdown
