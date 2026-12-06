@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Radiant Solo Pool
-version: "1.0.3"
+version: "1.0.4"
 tagline: Solo mine Radiant on your own node
 icon: https://raw.githubusercontent.com/Radiant-Core/umbrel-app-store/main/gallery/radiant-solo-pool/icon.png
 description: >-
