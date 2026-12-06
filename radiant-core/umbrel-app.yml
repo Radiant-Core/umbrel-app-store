@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Radiant Core
-version: "3.1.2"
+version: "3.1.2-patch.1"
 tagline: Run a full node of the Radiant blockchain
 icon: https://raw.githubusercontent.com/Radiant-Core/umbrel-app-store/main/gallery/radiant-core/icon.png
 description: >-
@@ -25,7 +25,10 @@ description: >-
   and the RPC host and port other apps on your Umbrel use to reach the node, and its Settings
   tab changes peers, memory use, the transaction index and pruning.
 releaseNotes: >-
-  First release, with Radiant Core 3.1.2.
+  Settings has an External address: the public IP other nodes reach this one at, for an
+  Umbrel behind port forwarding or on a second public address. The node advertises it to
+  its peers and the Connect tab shows it. Left empty, the node learns its address from its
+  peers as before.
 developer: Radiant Core
 website: https://radiantcore.org
 dependencies: []
