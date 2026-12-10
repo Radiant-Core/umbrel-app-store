@@ -31,7 +31,7 @@ services:
       ZMQ_PORT: "${APP_RADIANT_ZMQ_PORT}"
 
   web:
-    image: ghcr.io/radiant-core/radiant-core-ui:1.1.0@sha256:77e6b5459b9a77ae343a2fea9cd57dacfa88f0c7a70604637cf29274ef89e920
+    image: ghcr.io/radiant-core/radiant-core-ui:1.2.0@sha256:afcc6ff4a3ec52959f4f407c9f75cd414a05fbd1d81d9c2e83398bd9ca35f22e
     # Starts as root only to give data/settings to 1000:1000 (an update creates it owned by
     # root), then drops to 1000:1000 before serving anything
     user: "0:0"
