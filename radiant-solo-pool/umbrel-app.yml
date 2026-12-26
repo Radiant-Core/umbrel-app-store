@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Radiant Solo Pool
-version: "1.0.7"
+version: "1.0.8"
 tagline: Solo mine Radiant on your own node
 icon: https://raw.githubusercontent.com/Radiant-Core/umbrel-app-store/main/gallery/radiant-solo-pool/icon.png
 description: >-
@@ -24,6 +24,11 @@ description: >-
   The pool makes no connection anywhere but your node. Radiant Core has to be fully
   synchronised before the pool can hand out work.
 releaseNotes: >-
+  Blocks found pages through every block the pool has found, 10, 25 or 50 at a time, with
+  Newest and Oldest buttons. A filter shows blocks on the chain (the default), off the chain
+  or all of them, with a count on each. The tab also shows how much has been earned, mature
+  and confirming.
+
   New in Settings: Fixed difficulty. It holds every miner at the starting difficulty instead of
   adjusting it, which suits an IceRiver RX0. A miner that sets d= in its password is held at its
   own value. The change reaches connected miners straight away.
