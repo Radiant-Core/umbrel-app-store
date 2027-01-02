@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: crypto
 name: Radiant Solo Pool
-version: "1.0.11"
+version: "1.0.12"
 tagline: Solo mine Radiant on your own node
 icon: https://raw.githubusercontent.com/Radiant-Core/umbrel-app-store/main/gallery/radiant-solo-pool/icon.png
 description: >-
@@ -24,9 +24,9 @@ description: >-
   The pool makes no connection anywhere but your node. Radiant Core has to be fully
   synchronised before the pool can hand out work.
 releaseNotes: >-
-  The Pool hashrate tile also shows the average over the last hour, 6 hours and 24 hours,
-  under the 10-minute figure. The averages count only the time the pool was running, so a
-  restart of the app doesn't pull them down.
+  Blocks found per worker: the Workers tab has a Blocks column, and the Blocks found tab
+  opens with a table of each worker's blocks on the chain over the last hour, 6, 12 and 24
+  hours, 7 days and all time, with what each has earned.
 developer: Radiant Core
 website: https://radiantcore.org
 dependencies:
